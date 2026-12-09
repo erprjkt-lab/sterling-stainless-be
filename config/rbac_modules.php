@@ -42,6 +42,7 @@ use App\Http\Controllers\Api\v1\MaterialIssueController;
 use App\Http\Controllers\Api\v1\MaterialReturnController;
 use App\Http\Controllers\Api\v1\OpeningStockController;
 use App\Http\Controllers\Api\v1\PackingMaterialController;
+use App\Http\Controllers\Api\v1\PaymentTransactionController;
 use App\Http\Controllers\Api\v1\PermissionController;
 use App\Http\Controllers\Api\v1\ProcessController;
 use App\Http\Controllers\Api\v1\ProcessLogController;
@@ -198,6 +199,7 @@ return [
         ['name' => 'Production',       'icon' => 'cpu',            'key' => 'production',   'parent_key' => null, 'sequence' => 50],
         ['name' => 'Maintenance',      'icon' => 'tool',           'key' => 'maintenance',  'parent_key' => null, 'sequence' => 55],
         ['name' => 'Quality',          'icon' => 'check-circle',   'key' => 'quality',      'parent_key' => null, 'sequence' => 60],
+        ['name' => 'Finance',          'icon' => 'credit-card',    'key' => 'finance',      'parent_key' => null, 'sequence' => 65],
         ['name' => 'Reports',          'icon' => 'bar-chart-2',    'key' => 'reports',      'parent_key' => null, 'sequence' => 70],
     ],
 
@@ -886,6 +888,18 @@ return [
             'sequence' => 30,
             'actions' => ['read', 'write', 'approve'],
             'controllers' => [RejectionController::class, RejectionReviewController::class],
+        ],
+
+        // ── Finance ─────────────────────────────────────────────────────
+
+        'payment-transactions' => [
+            'label' => 'Payment Transaction',
+            'icon' => 'credit-card',
+            'route' => 'payment-transactions',
+            'parent_key' => 'finance',
+            'sequence' => 10,
+            'actions' => ['read', 'write', 'modify', 'delete'],
+            'controllers' => [PaymentTransactionController::class],
         ],
 
         // ── Reports (5 flat items, each bundling several report endpoints) ──

@@ -51,6 +51,7 @@ use App\Http\Controllers\Api\v1\MaterialReturnController;
 use App\Http\Controllers\Api\v1\MenuController;
 use App\Http\Controllers\Api\v1\OpeningStockController;
 use App\Http\Controllers\Api\v1\PackingMaterialController;
+use App\Http\Controllers\Api\v1\PaymentTransactionController;
 use App\Http\Controllers\Api\v1\PermissionController;
 use App\Http\Controllers\Api\v1\ProcessController;
 use App\Http\Controllers\Api\v1\ProcessLogController;
@@ -157,6 +158,7 @@ Route::prefix('v1')->group(function () {
             [EmployeeController::class, 'getMenuPermissions']);
         Route::post('employees/{employee}/menus/{menu}/permissions',
             [EmployeeController::class, 'grantMenuPermissions']);
+        Route::apiResource('payment-transactions', PaymentTransactionController::class);
         Route::apiResource('departments', DepartmentController::class);
         Route::apiResource('designations', DesignationController::class);
         Route::apiResource('shifts', ShiftController::class);
